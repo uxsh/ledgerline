@@ -146,7 +146,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               <span className="rounded-lg bg-indigo-600 p-2 text-white">
                 <Activity aria-hidden="true" size={18} />
               </span>
-              <span className="text-base font-bold tracking-tight">OpsPulse AI</span>
+              <span className="text-base font-bold tracking-tight">Ledgerline</span>
             </Link>
             <nav
               aria-label="Main navigation"

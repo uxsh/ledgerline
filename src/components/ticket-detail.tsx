@@ -59,17 +59,17 @@ function parseDescription(description: string) {
   const summary = lines.slice(0, actionsStart).join("\n").trim();
   const actionLines = lines
     .slice(actionsStart + 1)
-    .filter((line) => !line.trim().toLowerCase().startsWith("ai confidence:"))
+    .filter((line) => !line.trim().toLowerCase().startsWith("triage confidence:"))
     .map((line) => line.replace(/^\s*-\s*/, "").trim())
     .filter(Boolean);
   const confidenceLine = lines.find((line) =>
-    line.trim().toLowerCase().startsWith("ai confidence:"),
+    line.trim().toLowerCase().startsWith("triage confidence:"),
   );
 
   return {
     summary,
     actions: actionLines,
-    confidence: confidenceLine?.replace(/^AI confidence:\s*/i, "").replace(/\.$/, "") ?? null,
+    confidence: confidenceLine?.replace(/^Triage confidence:\s*/i, "").replace(/\.$/, "") ?? null,
   };
 }
 
@@ -401,7 +401,7 @@ export function TicketDetail({ ticketId }: { ticketId: string }) {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(300px,0.7fr)]">
         <div className="space-y-6">
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h3 className="font-semibold text-slate-950">AI summary</h3>
+            <h3 className="font-semibold text-slate-950">Triage summary</h3>
             <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">
               {parsedDescription.summary || ticket.description}
             </p>

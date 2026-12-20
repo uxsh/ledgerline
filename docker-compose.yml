@@ -2,15 +2,15 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-opspulse}
-      POSTGRES_USER: ${POSTGRES_USER:-opspulse}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-opspulse_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-ledgerline}
+      POSTGRES_USER: ${POSTGRES_USER:-ledgerline}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ledgerline_dev_password}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-opspulse} -d ${POSTGRES_DB:-opspulse}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ledgerline} -d ${POSTGRES_DB:-ledgerline}"]
       interval: 5s
       timeout: 5s
       retries: 5

@@ -1,12 +1,12 @@
-# OpsPulse AI
+# Ledgerline
 
-OpsPulse AI is a B2B operations dashboard for importing daily metrics, detecting anomalies, and triaging follow-up tickets. It uses Next.js App Router, TypeScript, PostgreSQL, Prisma, Zod, and Gemini with a deterministic triage fallback.
+Ledgerline is a B2B operations dashboard for importing daily metrics, detecting anomalies, and triaging follow-up tickets. It uses Next.js App Router, TypeScript, PostgreSQL, Prisma, Zod, and Gemini with a deterministic triage fallback.
 
 ## Problem and use case
 
 E-commerce operations teams often review revenue, refund rates, and conversion metrics across spreadsheets, then coordinate investigation in separate tools. That makes unusual changes easy to miss and follow-up difficult to track.
 
-OpsPulse AI demonstrates a single workflow: an operations admin uploads daily metrics, the system highlights statistical outliers, and an AI-assisted scan turns anomaly groups into tickets with recommended actions. Team members review assigned tickets, add investigation notes, and move work through resolution. Role-based access and an audit log make the workflow traceable.
+Ledgerline demonstrates a single workflow: an operations admin uploads daily metrics, the system highlights statistical outliers, and Gemini-assisted triage turns anomaly groups into tickets with recommended actions. Team members review assigned tickets, add investigation notes, and move work through resolution. Role-based access and an audit log make the workflow traceable.
 
 For example, a sudden increase in refunds can be flagged against the metric's recent baseline, summarized with investigation steps, assigned to an operations member, and tracked alongside comments and status changes. Gemini enhances ticket summaries when configured; validated deterministic triage remains available when it is not.
 
@@ -14,7 +14,7 @@ For example, a sudden increase in refunds can be flagged against the metric's re
 
 - Imports validated CSV metrics for revenue, refund rate, and conversion rate.
 - Detects anomalies with per-metric Z-scores and highlights trends on the dashboard.
-- Creates and updates triage tickets with severity, AI summaries, and recommended actions.
+- Creates and updates triage tickets with severity, Gemini-assisted summaries, and recommended actions.
 - Supports admin/member workflows for assignment, status changes, comments, and read-only access.
 - Records dataset and ticket actions in an audit history.
 
@@ -68,4 +68,4 @@ npm run test:e2e
 npm run build
 ```
 
-The Playwright triage test stubs authenticated API responses and does not require seeded database data. For production, build the standalone container with `docker build -t opspulse-ai .`, apply migrations with `npx prisma migrate deploy --config prisma7.config.ts`, and run the image with `DATABASE_URL`, `SESSION_SECRET`, and optional `GEMINI_API_KEY` configured. Demo login is disabled in production.
+The Playwright triage test stubs authenticated API responses and does not require seeded database data. For production, build the standalone container with `docker build -t ledgerline .`, apply migrations with `npx prisma migrate deploy --config prisma7.config.ts`, and run the image with `DATABASE_URL`, `SESSION_SECRET`, and optional `GEMINI_API_KEY` configured. Demo login is disabled in production.

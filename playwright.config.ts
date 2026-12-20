@@ -26,7 +26,7 @@ export default defineConfig({
     env: {
       DATABASE_URL:
         process.env.DATABASE_URL ??
-        "postgresql://opspulse:build-only@127.0.0.1:5432/opspulse",
+        "postgresql://ledgerline:build-only@127.0.0.1:5432/ledgerline",
       SESSION_SECRET:
         process.env.SESSION_SECRET ??
         "local-playwright-session-secret-not-for-production",

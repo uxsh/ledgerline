@@ -4,7 +4,7 @@ import type { TicketDetail } from "../../src/lib/ui-types";
 const ticketId = "e2e-ticket-refund-rate-001";
 const demoUser = {
   id: "e2e-admin-user",
-  email: "admin@opspulse.local",
+  email: "admin@ledgerline.local",
   name: "E2E Admin",
   role: "ADMIN" as const,
 };
@@ -110,7 +110,7 @@ test("triage a ticket by updating its status and adding a comment", async ({
             ? {
                 id: member.id,
                 name: member.name,
-                email: "member@opspulse.local",
+                email: "member@ledgerline.local",
                 role: "MEMBER",
               }
             : update.assignedToId === null

@@ -142,10 +142,10 @@ async function seed(): Promise<void> {
   try {
     await prisma.$transaction(async (transaction) => {
       const admin = await transaction.user.upsert({
-        where: { email: "admin@opspulse.local" },
+        where: { email: "admin@ledgerline.local" },
         create: {
           id: adminId,
-          email: "admin@opspulse.local",
+          email: "admin@ledgerline.local",
           name: "Demo Admin",
           passwordHash: adminPasswordHash,
           role: "ADMIN",
@@ -158,10 +158,10 @@ async function seed(): Promise<void> {
       });
 
       const member = await transaction.user.upsert({
-        where: { email: "member@opspulse.local" },
+        where: { email: "member@ledgerline.local" },
         create: {
           id: memberId,
-          email: "member@opspulse.local",
+          email: "member@ledgerline.local",
           name: "Demo Member",
           passwordHash: memberPasswordHash,
           role: "MEMBER",

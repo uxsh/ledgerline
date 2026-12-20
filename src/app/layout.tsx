@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OpsPulse AI",
+  title: "Ledgerline",
   description: "Operational anomaly detection and ticket triage.",
 };
 

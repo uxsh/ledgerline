@@ -190,7 +190,7 @@ export async function POST(
           ...plan.result.response.recommendedActions.map(
             (action) => `- ${action}`,
           ),
-          `AI confidence: ${Math.round(plan.result.response.confidence * 100)}%.`,
+          `Triage confidence: ${Math.round(plan.result.response.confidence * 100)}%.`,
         ].join("\n");
         const data = {
           title: plan.result.response.title,

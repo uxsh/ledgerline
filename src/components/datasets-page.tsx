@@ -224,7 +224,7 @@ export function DatasetsPage() {
         </section>
       ) : (
         <div className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm text-slate-700">
-          Read-only access: dataset upload, AI scanning, and deletion are restricted to admins.
+          Read-only access: dataset upload, Gemini-assisted scanning, and deletion are restricted to admins.
         </div>
       )}
 
@@ -332,7 +332,7 @@ export function DatasetsPage() {
                                   onClick={() => void runScan(dataset)}
                                   type="button"
                                 >
-                                  {busy ? "Working..." : "Run AI Scan"}
+                                  {busy ? "Working..." : "Run Gemini scan"}
                                 </button>
                                 <button
                                   aria-label={`Delete ${dataset.name}`}

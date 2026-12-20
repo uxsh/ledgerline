@@ -2,7 +2,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
 
 const globalForPrisma = globalThis as typeof globalThis & {
-  opsPulsePrisma?: PrismaClient;
+  ledgerlinePrisma?: PrismaClient;
 };
 
 function createPrismaClient(): PrismaClient {
@@ -16,8 +16,8 @@ function createPrismaClient(): PrismaClient {
   return new PrismaClient({ adapter });
 }
 
-export const prisma = globalForPrisma.opsPulsePrisma ?? createPrismaClient();
+export const prisma = globalForPrisma.ledgerlinePrisma ?? createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.opsPulsePrisma = prisma;
+  globalForPrisma.ledgerlinePrisma = prisma;
 }

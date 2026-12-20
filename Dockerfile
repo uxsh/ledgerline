@@ -9,7 +9,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 FROM base AS builder
-ENV DATABASE_URL=postgresql://opspulse:build-only@127.0.0.1:5432/opspulse
+ENV DATABASE_URL=postgresql://ledgerline:build-only@127.0.0.1:5432/ledgerline
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npx prisma generate --config prisma7.config.ts

@@ -11,11 +11,11 @@ import { roleSchema } from "@/lib/validators";
 
 const demoAccounts = {
   ADMIN: {
-    email: "admin@opspulse.local",
+    email: "admin@ledgerline.local",
     passwordVariable: "DEMO_ADMIN_PASSWORD",
   },
   MEMBER: {
-    email: "member@opspulse.local",
+    email: "member@ledgerline.local",
     passwordVariable: "DEMO_MEMBER_PASSWORD",
   },
 } as const;

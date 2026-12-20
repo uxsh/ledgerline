@@ -1,4 +1,4 @@
-# Technical decisions
+# Ledgerline technical decisions
 
 ## PostgreSQL and Prisma
 
